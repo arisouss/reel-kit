@@ -63,12 +63,12 @@ jobs:
           say -o "$RUNNER_TEMP/smoke/talk.aiff" "$LINE"
           ffmpeg -v error -i "$RUNNER_TEMP/smoke/talk.aiff" "$RUNNER_TEMP/smoke/talk.wav"
 
-      - name: test video (AI presenter + voice, 1 s quiet at both ends)
+      - name: test video (AI presenter + voice, de-clicked, 1 s quiet at both ends)
         shell: bash
         run: |
           cd "$RUNNER_TEMP/smoke"
           ffmpeg -v error -stream_loop -1 -i "$GITHUB_WORKSPACE/tests/presenter.mp4" -i talk.wav \
-            -filter_complex "[0:v]scale=1080:1920,fps=30,format=yuv420p[v];[1:a]adelay=1000:all=1,apad=pad_dur=1.2,aresample=48000[a]" \
+            -filter_complex "[0:v]scale=1080:1920,fps=30,format=yuv420p[v];[1:a]adeclick,adeclip,adelay=1000:all=1,apad=pad_dur=1.2,aresample=48000[a]" \
             -map "[v]" -map "[a]" -shortest -c:v libx264 -crf 18 -c:a aac -b:a 192k talk.mp4
 
       - name: edit test (Windows)

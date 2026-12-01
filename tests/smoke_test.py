@@ -13,6 +13,26 @@ KIT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 
 
+def source_spikes(video):
+    """The same click test stage_build.py runs on the mix, here on the test voice itself (to tell input from kit)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    w = 144
+    n = len(a) // w
+    A = a[:n * w].reshape(n, w)
+    r = np.sqrt((A ** 2).mean(axis=1)) + 1e-6
+    pk = np.abs(A).max(axis=1)
+    out = []
+    for h in range(9, n - 9):
+        if pk[h] >= 0.3 * np.abs(a).max() and 20 * np.log10(r[h] / np.median(np.r_[r[h - 8:h - 1], r[h + 2:h + 9]])) >= 14:
+            t = round(h * w / 48000, 3)
+            if not out or t - out[-1] > 0.1:
+                out.append(t)
+    return out
+
+
 def run(script, *args):
     """Runs a kit script the way Claude does: plain Python, no UTF-8 flag (the scripts must handle that themselves)."""
     cmd = [PY, str(KIT / script), *map(str, args)]
@@ -21,6 +41,8 @@ def run(script, *args):
     out = (r.stdout + r.stderr).decode("utf-8", "replace")
     print(out[-2500:], flush=True)
     if r.returncode:
+        if script.endswith("stage_build.py"):
+            print("clicks already in the test voice (tight.mp4, same test scaled to its own peak):", source_spikes(Path(args[0]) / "tight.mp4"))
         sys.exit(f"SMOKE TEST FAILED at {script}")
     return out
 

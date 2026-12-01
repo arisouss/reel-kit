@@ -1,0 +1,60 @@
+{
+ "_about": "the speaker's real sound kit : recorded Mixkit files, Mixkit Sound Effects Free License (free for commercial and personal use, no attribution needed). Downloaded with your OK. stage_build.py places them on card events automatically: 3 to 5 per reel, at least 1.0 s apart, never one file more than twice, ducked under his voice. Gains are what passed review on the stage test . Add a sound only with your OK (file name, source, size). max_len trims a sound; align_peak moves a short hit so its loudest point lands on the action (review, 29 Nov).",
+ "licence": "Mixkit Sound Effects Free License, https://mixkit.co/license/#sfxFree",
+ "sounds": {
+  "click": {
+   "file": "click_mixkit-1113.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/1113/1113-preview.mp3",
+   "gain_db": -9,
+   "use": "a switch flips, a tick lands, something gets picked or sent",
+   "max_len": 0.1,
+   "note": "the file holds two clicks (press, then release 0.125 s later); only the first is used",
+   "align_peak": true
+  },
+  "pop": {
+   "file": "pop_mixkit-2356.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/2356/2356-preview.mp3",
+   "gain_db": -10,
+   "use": "a card, node or pill pops in",
+   "align_peak": true,
+   "max_len": 0.085,
+   "note": "3 pops in the file; only the first"
+  },
+  "pop2": {
+   "file": "pop2_mixkit-2357.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3",
+   "gain_db": -11,
+   "use": "second pop in a row (chips, tokens landing)",
+   "align_peak": true,
+   "max_len": 0.075,
+   "note": "several pops in the file; only the first"
+  },
+  "marker": {
+   "file": "marker_mixkit-2998.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/2998/2998-preview.mp3",
+   "gain_db": -8,
+   "use": "a ring or line gets drawn, a strike-through"
+  },
+  "stamp": {
+   "file": "stamp_mixkit-2182.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/2182/2182-preview.mp3",
+   "gain_db": -10,
+   "use": "one big word or number slams in",
+   "align_peak": true,
+   "max_len": 0.1,
+   "note": "a second knock 0.12 s in; only the first"
+  },
+  "paper": {
+   "file": "paperslide_mixkit-1530.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3",
+   "gain_db": -12,
+   "use": "phones or cards slide in"
+  },
+  "whoosh": {
+   "file": "whoosh_mixkit-1489.mp3",
+   "source_url": "https://assets.mixkit.co/active_storage/sfx/1489/1489-preview.mp3",
+   "gain_db": -16,
+   "use": "rarely: a takeover entrance. Keep it soft"
+  }
+ }
+}

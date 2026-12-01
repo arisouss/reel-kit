@@ -1,0 +1,43 @@
+{
+ "_about": "Numbers the scripts check against: the framing a phone video should have, the longest pause kept, and the loudness target.",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "pacing": {
+  "no_silence_over_s": 0.3
+ },
+ "geometry": {
+  "face_box": {
+   "x": 0.389,
+   "y": 0.433,
+   "w": 0.267,
+   "h": 0.15
+  },
+  "face_centre": {
+   "x": 0.522,
+   "y": 0.508
+  }
+ },
+ "capture_targets": {
+  "face_width_frac_ok": [
+   0.19,
+   0.38
+  ],
+  "face_centre_x_ok": [
+   0.4,
+   0.64
+  ],
+  "face_centre_y_ok": [
+   0.4,
+   0.62
+  ],
+  "min_width_px": 1080,
+  "face_found_min_share": 0.6
+ },
+ "audio": {
+  "target_lufs": -14,
+  "true_peak_max_dbtp": -1
+ }
+}

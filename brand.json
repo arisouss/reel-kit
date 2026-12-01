@@ -1,0 +1,8 @@
+{
+ "_about": "The house look: black, white and one red accent, Roboto. Copy this file into a work folder as brand.json and change the colours to make the cards yours.",
+ "ink": "#0E0E0E",
+ "accent": "#FF3B2F",
+ "white": "#FFFFFF",
+ "muted": "#9A9AA5",
+ "font": "Roboto"
+}

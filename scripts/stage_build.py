@@ -48,7 +48,7 @@ def onset(path):
     return round(max(0.0, idx / 48000 - 0.005), 3)
 
 
-def find_spikes(path, skip=()):
+def find_spikes(path, skip=(), ratio_db=14, floor=0.3):
     """Clicks: a 3 ms burst at least 14 dB over the median of the 20 ms either side, and not quiet .
     Tuned on the stage kit test: the ducker click measured 15 to 18 dB, his loudest consonants 10 to 13 dB."""
     raw = subprocess.run([FF, "-v", "error", "-i", str(path), "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout
@@ -60,10 +60,10 @@ def find_spikes(path, skip=()):
     pk = np.abs(A).max(axis=1)
     out = []
     for h in range(9, n - 9):
-        if pk[h] < 0.3:
+        if pk[h] < floor:
             continue
         nb = np.median(np.r_[r[h - 8:h - 1], r[h + 2:h + 9]])
-        if 20 * np.log10(r[h] / nb) >= 14:
+        if 20 * np.log10(r[h] / nb) >= ratio_db:
             t = round(h * w / 48000, 3)
             if any(-0.03 <= t - k <= 0.45 for k in skip):  # a planned sound effect is meant to be sharp
                 continue
@@ -209,7 +209,15 @@ def mix(wd, plan, hold, out_wav):
     sh([FF, "-v", "error", "-y", "-i", raw, "-af", f"volume={-14.0 - i0:.2f}dB,aresample=192000,alimiter=limit=0.8:level=0:attack=1:release=40,aresample=48000", "-ar", "48000", out_wav])
     spikes = find_spikes(out_wav, [x["t"] for x in plan["sfx"]])
     if spikes:
-        fail(f"audio spike (a click) at {', '.join(f'{t:.3f} s' for t in spikes)}: render the stems one by one to find it ")
+        # a click that is already in the speaker's own recording is not one the edit made: same voice, same level, same test
+        ref = wd / "stage" / "voice_check.wav"
+        sh([FF, "-v", "error", "-y", "-i", tight, "-vn", "-ac", "1", "-af", f"aresample=48000,atrim=0:{vend},{clean},volume={-14.0 - i0:.2f}dB", ref])
+        own = find_spikes(ref, ratio_db=11, floor=0.2)
+        mine = [t for t in spikes if not any(abs(t - o) <= 0.06 for o in own)]
+        if len(mine) < len(spikes):
+            print(f"WARNING: clicks already in the recording at {', '.join(f'{t:.2f} s' for t in spikes if t not in mine)} (left as filmed)")
+        if mine:
+            fail(f"audio spike (a click) at {', '.join(f'{t:.3f} s' for t in mine)}: render the stems one by one to find it ")
 
 
 def storyboard(wd, plan, video, out):

@@ -2,7 +2,7 @@
 
 | Part | Where | Licence |
 |---|---|---|
-| The effects engine (orbit, spotlight, neon, cover, headline wall, before/after and more) | `fx/` | MIT, (c) 2026 Vibha Ramprakash, from her free claude-video-effects. Thank you, Vibha. Changed here: no default handle or made-up totals, a `lift` option for the LED sign |
+| The effects engine (orbit, spotlight, neon, cover, headline wall, before/after and more) | `fx/` | MIT, (c) 2026 Vibha Ramprakash, from her free claude-video-effects. Thank you, Vibha. Changed here: no default handle or made-up totals, a `lift` option for the LED sign, one line at the top so it runs in UTF-8 mode on Windows |
 | Fonts in `fx/fonts/` | `fx/fonts/` | SIL Open Font License or Apache 2.0, see the files there |
 | Roboto | `assets/fonts/` | Apache 2.0 |
 | Face detector (YuNet) | `fx/models/` | MIT, OpenCV Zoo |

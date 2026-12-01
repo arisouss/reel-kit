@@ -8,6 +8,9 @@ Input : $WD/stage.json (+ everything stage_plan.py reads), $WD/source_norm.mp4 a
 Output: $WD/stage/preview.mp4 + storyboard.png, or $WD/stage/final.mp4, plus $WD/stage/sfx_used.json .
 Runs about 1 to 2 minutes for a preview and 3 to 5 for a final on the Mac: run it in the background.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import shutil
 import subprocess
 import sys
@@ -15,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import FFMPEG, REMOTION, SOUNDS, fail, load, ok, probe, save
+from common import FFMPEG, NODE, REMOTION, SOUNDS, fail, load, ok, probe, save
 from stage_plan import FPS, build, table
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -142,12 +145,12 @@ def render(wd, plan, preview):
         shutil.copy2(wd / "subject.webm", pub / "subject.webm")
     save(job / "src" / "plan.json", plan)
     out = wd / "stage" / ("picture_preview.mp4" if preview else "picture.mp4")
-    cmd = [str(REMOTION / "node_modules" / ".bin" / "remotion"), "render", f"jobs/{job.name}/src/index.jsx", "StageReel", str(out),
+    cmd = [NODE, str(REMOTION / "node_modules" / "@remotion" / "cli" / "remotion-cli.js"), "render", f"jobs/{job.name}/src/index.jsx", "StageReel", str(out),
            f"--public-dir=jobs/{job.name}/public", "--codec=h264", f"--crf={23 if preview else 16}", "--log=warn"]
     if preview:
         cmd.append("--scale=0.5")
     print("rendering the picture ...", flush=True)
-    r = subprocess.run(cmd, cwd=str(REMOTION), capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=str(REMOTION), capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode or not out.exists():
         fail("remotion render failed:\n" + (r.stdout + r.stderr)[-900:])
     return out

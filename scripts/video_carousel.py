@@ -7,6 +7,9 @@ Cover = his first line up to the first pause (at most 8 words) on a full photo o
 (long sentences split at commas), the last slide is his payoff line. Only his words ; no CTA slide unless the speaker
 gives the words. His look: ink black, white, red (#FF3B2F), Roboto. For copy help or a different shape, use ig-carousel.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import json
 import re
 import subprocess

@@ -5,6 +5,9 @@ Input : raw iPhone video (.mov or .mp4)
 Output: <workdir>/intake.json and <workdir>/source_norm.mp4 (1080x1920, 30 fps constant, H.264, SDR if possible)
 Check : exit 0 only if there is no blocker flag. Warnings are listed and do not stop the run.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import re
 import sys
 from pathlib import Path

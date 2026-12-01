@@ -11,6 +11,9 @@ Check : frame count equals the input; matte coverage between 5% and 85% on avera
 Notes : the matte is smoothed over time (no flicker) and feathered 2 px at the edge . Anything held in the
         hand (phone, mic, mug) may be cut away; look at the review frames before using it on such a shot.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import json
 import subprocess
 import sys

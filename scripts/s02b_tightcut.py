@@ -13,6 +13,9 @@ Check : (1) no kept word differs from its source word, (2) kept words stay in so
 Automatic drops: filler words, immediate repeated words, restarted phrases (2-3 word phrase said twice in a row).
 Flubs that need judgment (a wrong word, a sentence restarted differently) go in drops_manual.json by word index.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import re
 import sys
 from pathlib import Path

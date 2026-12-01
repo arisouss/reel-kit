@@ -6,6 +6,9 @@ Output: <workdir>/words.json [{i, w, start, end, p}] and <workdir>/transcript.tx
 Check : at least 5 words, speech covers at least 35% of the duration, every word has start < end.
 Audio is decoded with ffmpeg and passed as an array (the bundled PyAV is too old to open files).
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import sys
 from pathlib import Path
 

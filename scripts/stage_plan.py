@@ -38,6 +38,9 @@ Cards ("at" and every other number below is a word number):
  flow {steps: [{text, at}]} A -> B -> C, each step on its word
  match {pairs: [{a, at, b, link_at}]} each thing goes with another: "a" lights on "at", a line draws to "b" on "link_at"
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import json
 import re
 import sys

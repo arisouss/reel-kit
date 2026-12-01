@@ -4,6 +4,9 @@
 usage: python words.py input.mp4            -> prints "12.34  word" lines and saves input.words.json
 Uses faster-whisper (installed into the skill's .venv on first run). On a Mac with mlx-whisper installed, that is used instead.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import json, os, subprocess, sys
 
 src = sys.argv[1]

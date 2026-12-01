@@ -7,6 +7,9 @@ slowmo : motion-interpolated slow motion (minterpolate) for one stretch; sound i
            (use it on B-roll or a silent beat, never under his words).
 Run on the raw clip before stage_prep.py, or on a B-roll clip before it goes into a TAKEOVER.
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import subprocess
 import sys
 

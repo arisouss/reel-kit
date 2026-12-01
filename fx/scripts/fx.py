@@ -6,6 +6,9 @@ Many effects:  python fx.py --plan plan.json in.mp4 out.mp4
 Quick check:   python fx.py --plan plan.json in.mp4 check.png --still 4.5
 List them:     python fx.py --list
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import argparse, json, math, os, random, subprocess, sys
 import numpy as np
 import cv2

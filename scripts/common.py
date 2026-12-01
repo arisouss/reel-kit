@@ -11,6 +11,7 @@ SKILL = Path(__file__).resolve().parent.parent
 TOOLS = Path(os.environ.get("REEL_KIT_TOOLS", Path.home() / ".reel-kit"))
 FFMPEG = Path(shutil.which("ffmpeg") or "ffmpeg")
 FFPROBE = Path(shutil.which("ffprobe") or "ffprobe")
+NODE = shutil.which("node") or "node"
 REMOTION = TOOLS / "remotion"
 MODELS = TOOLS / "models"
 SOUNDS = TOOLS / "sounds"

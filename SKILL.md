@@ -8,13 +8,18 @@ description: The engine behind the reel-kit commands (/edit-reel, /reel-script, 
 You edit the user's raw phone video (vertical, them talking to camera) into a reel. Everything runs on their computer for free.
 The user is usually not technical: keep replies short, do the work for them, never ask them to run commands themselves.
 
-Paths: `KIT` is this skill's folder (`~/.claude/skills/reel-kit`). `PY` is `~/.reel-kit/venv/bin/python`.
-Run every script with `PY` and an absolute path, for example `~/.reel-kit/venv/bin/python ~/.claude/skills/reel-kit/scripts/stage_prep.py "<video>"`.
+Paths: `KIT` is this skill's folder (`~/.claude/skills/reel-kit`). `PY` is the reel-kit Python:
+- Mac: `~/.reel-kit/venv/bin/python`
+- Windows: `~/.reel-kit/venv/Scripts/python.exe` (in PowerShell write it as `& "$HOME\.reel-kit\venv\Scripts\python.exe"`)
+Run every script with `PY` and an absolute path, for example `~/.reel-kit/venv/bin/python ~/.claude/skills/reel-kit/scripts/stage_prep.py "<video>"`. Put quotes around every path (Windows user folders often have spaces).
 
 ## 0. First run (once per computer)
-Run `bash KIT/setup.sh`. It prints `READY` (first time: about 5 to 8 minutes, about 2 GB in `~/.reel-kit`).
-- `NEED_HOMEBREW`: ask the user to paste the one-line installer from https://brew.sh into the Terminal app, then run setup again.
-- `NEED_PYTHON`: the same, with Python 3.12 from python.org.
+- Mac: run `bash KIT/install.sh` (or `bash KIT/setup.sh` if the commands are already there).
+- Windows: run `powershell -ExecutionPolicy Bypass -File "KIT/install.ps1"` (or `setup.ps1`). This only allows this one script to run; it changes no setting. Missing ffmpeg, Node and Python come from winget, for this user, no admin.
+It prints `READY` (first time: about 5 to 8 minutes, about 2 GB in `~/.reel-kit`).
+- `NEED_HOMEBREW` (Mac): ask the user to paste the one-line installer from https://brew.sh into the Terminal app, then run setup again.
+- `NEED_RESTART` (Windows): a tool was just installed. Ask the user to close and reopen Claude Code, then run setup again.
+- `NEED_PYTHON`, `NEED_FFMPEG`, `NEED_NODE`: ask the user to install that one (Python 3.12 from python.org, ffmpeg from ffmpeg.org, Node LTS from nodejs.org), then run setup again.
 Speech-to-text downloads its model (about 500 MB) the first time a video is transcribed.
 
 ## Two engines

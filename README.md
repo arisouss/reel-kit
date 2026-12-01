@@ -4,11 +4,11 @@ Free video editing inside Claude Code. Drop in a raw phone video, type `/edit-re
 
 Made by [@itsarisouss](https://instagram.com/itsarisouss). Free, no account, it runs on your computer.
 
-## Install (Mac)
+## Install (Mac or Windows)
 
 Open Claude Code and paste:
 
-> Install reel-kit: clone https://github.com/arisouss/reel-kit into ~/.claude/skills/reel-kit and run its install.sh
+> Install reel-kit: put https://github.com/arisouss/reel-kit into ~/.claude/skills/reel-kit (git clone, or the zip if git is missing) and run its installer: install.sh on Mac, install.ps1 on Windows
 
 Claude does the rest (about 5 to 8 minutes the first time, about 2 GB). Then restart Claude Code.
 
@@ -29,8 +29,8 @@ Say when: "/orbit when I say 'team'", "/big-word on 'free'", "/neon saying FREE 
 
 ## Good to know
 
-- Mac only for now. It installs ffmpeg, Node and Python through Homebrew if they are missing.
+- Works on Mac and Windows 10 or 11. Missing ffmpeg, Node and Python are installed for you: Homebrew on Mac, winget on Windows.
 - On-screen words come from what you say. It never makes up numbers or quotes.
 - You approve a preview before the final render.
 - Built on Vibha Ramprakash's free effects (MIT) and other open parts: see THIRD-PARTY.md.
-- Remove the commands: `bash ~/.claude/skills/reel-kit/install.sh --remove`.
+- Remove the commands: `bash ~/.claude/skills/reel-kit/install.sh --remove` on Mac, `install.ps1 -Remove` on Windows.

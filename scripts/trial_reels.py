@@ -7,6 +7,9 @@ Makes : trial_a_faster.mp4 the same reel 1.1x faster (voice pitch kept)
 No new words: every version uses only what is already in the reel . A new hook TEXT needs your OK first.
 Default hook: the last 3.3 s before the fade (most reels end on the payoff line).
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import subprocess
 import sys
 from pathlib import Path

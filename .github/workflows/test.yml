@@ -1,0 +1,93 @@
+name: install and edit test (Windows and Mac)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      LINE: "Hello and welcome. Today I will show you three quick video tricks. First, one big word lands above me. Then a row of pills pops in, one for each thing I list. That is all for now. Thank you for watching."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: ffmpeg (Mac)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: install (Windows, install.ps1 in Windows PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+          Copy-Item -Recurse $env:GITHUB_WORKSPACE "$HOME\.claude\skills\reel-kit"
+          powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\reel-kit\install.ps1"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not (Test-Path "$HOME\.claude\skills\orbit\SKILL.md")) { Write-Output "commands missing"; exit 1 }
+      - name: install (Mac, install.sh)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p ~/.claude/skills
+          cp -R "$GITHUB_WORKSPACE" ~/.claude/skills/reel-kit
+          bash ~/.claude/skills/reel-kit/install.sh
+
+      - name: test voice (Windows speech)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\smoke" | Out-Null
+          Add-Type -AssemblyName System.Speech
+          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $s.SetOutputToWaveFile("$env:RUNNER_TEMP\smoke\talk.wav")
+          $s.Speak($env:LINE)
+          $s.Dispose()
+      - name: test voice (Mac say)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"
+          say -o "$RUNNER_TEMP/smoke/talk.aiff" "$LINE"
+          ffmpeg -v error -i "$RUNNER_TEMP/smoke/talk.aiff" "$RUNNER_TEMP/smoke/talk.wav"
+
+      - name: test video (AI presenter + voice, 1 s quiet at both ends)
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/smoke"
+          ffmpeg -v error -stream_loop -1 -i "$GITHUB_WORKSPACE/tests/presenter.mp4" -i talk.wav \
+            -filter_complex "[0:v]scale=1080:1920,fps=30,format=yuv420p[v];[1:a]adelay=1000:all=1,apad=pad_dur=1.2,aresample=48000[a]" \
+            -map "[v]" -map "[a]" -shortest -c:v libx264 -crf 18 -c:a aac -b:a 192k talk.mp4
+
+      - name: edit test (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          & "$HOME\.reel-kit\venv\Scripts\python.exe" "$HOME\.claude\skills\reel-kit\tests\smoke_test.py" "$env:RUNNER_TEMP\smoke"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: edit test (Mac)
+        if: runner.os == 'macOS'
+        run: ~/.reel-kit/venv/bin/python ~/.claude/skills/reel-kit/tests/smoke_test.py "$RUNNER_TEMP/smoke"
+
+      - name: keep the test renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/smoke/talk_edit/stage/preview.mp4
+            ${{ runner.temp }}/smoke/talk_edit/stage/storyboard.png
+            ${{ runner.temp }}/smoke/neon*.png
+          if-no-files-found: ignore

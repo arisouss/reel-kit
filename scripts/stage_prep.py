@@ -8,6 +8,9 @@ Flubs: if $WD/drops_manual.json exists it is used (step 2b). Read transcript.txt
         a wrong word or a restarted sentence goes in drops_manual.json, then run this again (it is safe to re-run).
 Next : python stage_plan.py "$WD" --words (word numbers), write $WD/stage.json, then stage_build.py "$WD" --preview
 """
+import os as _os, subprocess as _sp, sys as _sys
+if _os.name == "nt" and not _sys.flags.utf8_mode:  # Windows: rerun in UTF-8 mode (file text, printed symbols, tool output)
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8", *_sys.argv]))
 import subprocess
 import sys
 from pathlib import Path
